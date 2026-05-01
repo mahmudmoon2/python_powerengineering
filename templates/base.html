@@ -1,0 +1,192 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Engineering</title>
+    <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Tailwind Config for Theme Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        themeRed: '#E3000F',
+                        themeGreen: '#008C45',
+                        themeLight: '#F8F9FA'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts for Brand Name -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-themeLight text-gray-800 font-sans flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50 border-b-[1px] border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="{% url 'home' %}" class="flex items-center gap-3 group">
+                        <!-- Header Logo (Bigger & Rounded) -->
+                        <img src="{% static 'images/logo.png' %}" alt="Power Engineering BD Logo" class="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover border-2 border-gray-100 shadow-md transition-transform duration-300 group-hover:scale-105">
+                        
+                        <!-- Brand Text (New Font & Full Name) -->
+                        <span class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-themeGreen hidden sm:block tracking-tight" style="font-family: 'Montserrat', sans-serif;">
+                            Power<span class="text-themeRed"> Engineering</span>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="{% url 'home' %}" class="relative text-gray-700 font-bold hover:text-themeGreen transition duration-300 group">
+                        Home
+                        <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-themeGreen transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="{% url 'product_list' %}" class="relative text-gray-700 font-bold hover:text-themeGreen transition duration-300 group">
+                        Products
+                        <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-themeGreen transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="relative text-gray-700 font-bold hover:text-themeGreen transition duration-300 group">
+                        Contact Us
+                        <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-themeGreen transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    
+                    <!-- WhatsApp CTA Button -->
+                    <a href="https://wa.me/8801737100526" target="_blank" class="bg-themeRed hover:bg-red-700 text-white font-bold py-2.5 px-6 rounded-full shadow-md transition transform hover:-translate-y-0.5 flex items-center">
+                        <i class="fab fa-whatsapp text-xl mr-2"></i> Chat Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-themeGreen focus:outline-none transition">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="{% url 'home' %}" class="block px-4 py-3 rounded-md text-base font-bold text-gray-800 hover:text-themeGreen hover:bg-green-50 transition">Home</a>
+                <a href="{% url 'product_list' %}" class="block px-4 py-3 rounded-md text-base font-bold text-gray-800 hover:text-themeGreen hover:bg-green-50 transition">Products</a>
+                <a href="#contact" class="block px-4 py-3 rounded-md text-base font-bold text-gray-800 hover:text-themeGreen hover:bg-green-50 transition">Contact Us</a>
+                <a href="https://wa.me/8801737100526" target="_blank" class="block mt-4 px-4 py-3 text-center rounded-md text-base font-bold text-white bg-themeRed hover:bg-red-700 transition">
+                    <i class="fab fa-whatsapp mr-2"></i> Chat Now
+                </a>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Content -->
+    <main class="flex-grow">
+        {% block content %}
+        <!-- অন্যান্য পেজের কোড এখানে বসবে -->
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-300 pt-16 pb-8 mt-auto border-t-[6px] border-themeRed">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <!-- Brand & About -->
+            <div class="md:col-span-2">
+                <a href="{% url 'home' %}" class="flex items-center mb-6 gap-3">
+                    <!-- Footer Logo -->
+                    <img src="{% static 'images/logo.png' %}" alt="Power Engineering BD Logo" class="h-14 w-auto object-contain">
+                    <span class="text-4xl font-extrabold text-themeGreen">Power<span class="text-themeRed">Eng.</span></span>
+                </a>
+                <p class="text-gray-400 leading-relaxed mb-6 max-w-sm">
+                    Your trusted partner for Delixi VFD, Airking Compressors, and Industrial Automation Services in Bangladesh. We build solutions that power the future.
+                </p>
+                <!-- Social Media Buttons -->
+                <div class="flex space-x-4">
+                    <a href="https://facebook.com" target="_blank" class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white hover:bg-blue-700 transition transform hover:scale-110 shadow-lg">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://wa.me/8801737100526" target="_blank" class="w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center text-white hover:bg-green-600 transition transform hover:scale-110 shadow-lg">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white hover:bg-blue-600 transition transform hover:scale-110 shadow-lg">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-xl font-bold text-white mb-6 flex items-center"><span class="w-2 h-2 bg-themeRed mr-2 rounded-full"></span> Quick Links</h4>
+                <ul class="space-y-3">
+                    <li><a href="{% url 'home' %}" class="hover:text-themeGreen transition flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-themeRed"></i> Home</a></li>
+                    <li><a href="{% url 'product_list' %}" class="hover:text-themeGreen transition flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-themeRed"></i> All Products</a></li>
+                    <li><a href="#contact" class="hover:text-themeGreen transition flex items-center"><i class="fas fa-chevron-right text-xs mr-2 text-themeRed"></i> Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h4 class="text-xl font-bold text-white mb-6 flex items-center"><span class="w-2 h-2 bg-themeGreen mr-2 rounded-full"></span> Contact Info</h4>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <i class="fas fa-map-marker-alt text-themeRed mt-1 mr-3 text-lg"></i>
+                        <span>HO : Plot # 34, HM plaza, Sector # 03, Uttara, Dhaka 1230</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-envelope text-themeGreen mr-3 text-lg"></i>
+                        <a href="mailto:sales@powerengineeringbd.com" class="hover:text-white transition">sales@powerengineeringbd.com</a>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-phone-alt text-themeRed mr-3 text-lg"></i>
+                        <span>+880 1737 100526</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Copyright Bottom -->
+        <div class="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-gray-800 text-center flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+            <p>&copy; 2026 Power Engineering BD. All rights reserved.</p>
+            <p class="mt-2 md:mt-0">Designed with <i class="fas fa-heart text-themeRed mx-1"></i> in Bangladesh</p>
+        </div>
+    </footer>
+
+   
+     <script>
+        // Mobile Menu Toggle Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+    </script>
+     <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+    </script>
+</body>
+</html>
